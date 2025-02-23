@@ -70,3 +70,32 @@ export default function RootLayout({
     </html>
   );
 }
+// pages/_app.js 或 pages/_app.tsx
+import '../styles/globals.css'; // 你的全局 CSS 文件
+import Notification from '../components/Notification';
+
+function MyApp({ Component, pageProps }) {
+  return (
+    <>
+      <Component {...pageProps} />
+      <Notification />
+    </>
+  );
+}
+
+export default MyApp;// pages/_app.js 或 pages/_app.tsx
+import '../styles/globals.css';
+import Notification from '../components/Notification';
+import Footer from '../components/Footer';
+
+function MyApp({ Component, pageProps }) {
+  return (
+    <>
+      <Component {...pageProps} />
+      <Notification />
+      <Footer />
+    </>
+  );
+}
+
+export default MyApp;
