@@ -1,17 +1,31 @@
-"use client"; // 若无交互可删除此行 <button class="citation-flag" data-index="7">
+"use client";
+
+import { useState, useEffect } from 'react';
 
 export default function Footer() {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    setIsDarkMode(mediaQuery.matches);
+    const handler = (e) => setIsDarkMode(e.matches);
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
+
   return (
     <footer style={{
       position: 'fixed',
       left: 0,
       bottom: 0,
       width: '100%',
-      background: '#f8f9fa',
       padding: '12px 20px',
-      borderTop: '1px solid #e9ecef',
+      borderTop: `1px solid ${isDarkMode ? '#424242' : '#e9ecef'}`,
+      background: isDarkMode ? '#1a1a1a' : '#f8f9fa',
+      color: isDarkMode ? '#ffffff' : '#000000',
       textAlign: 'center',
       zIndex: 999,
+      transition: 'all 0.3s'
     }}>
       <span>eamora/2025</span>
       <a 
@@ -20,7 +34,7 @@ export default function Footer() {
         rel="noopener noreferrer"
         style={{
           marginLeft: '15px',
-          color: '#007bff',
+          color: isDarkMode ? '#ffffff' : '#007bff',
           textDecoration: 'underline'
         }}
       >
