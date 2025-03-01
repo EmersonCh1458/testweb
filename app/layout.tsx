@@ -7,6 +7,8 @@ import type { Metadata, Viewport } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 import { getServerSideConfig } from "./config/server";
+import AlertBanner from './components/AlertBanner';
+import Footer from './components/Footer';
 
 export const metadata: Metadata = {
   title: "NextChat",
@@ -71,3 +73,14 @@ export default function RootLayout({
   );
 }
 
+export default function RootLayout({ children }) {
+  return (
+    <html>
+      <body>
+        <AlertBanner />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
