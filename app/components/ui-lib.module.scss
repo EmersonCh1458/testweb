@@ -336,4 +336,15 @@
     }
   }
 }
-
+@media screen and (max-width: 600px) {
+  .modal-container {
+    width: 100vw;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: 60px; // 确保不会被底栏遮挡
+    
+    .modal-content {
+      max-height: 50vh;
+    }
+  }
+}
