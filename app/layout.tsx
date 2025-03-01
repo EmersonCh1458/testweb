@@ -11,10 +11,10 @@ import AlertBanner from './components/AlertBanner';
 import Footer from './components/Footer';
 
 export const metadata: Metadata = {
-  title: "NextChat",
-  description: "Your personal ChatGPT Chat Bot.",
+  title: "EamoraChat",
+  description: "Your personal AI Chat Bot platform(beta).",
   appleWebApp: {
-    title: "NextChat",
+    title: "EamoraChat",
     statusBarStyle: "default",
   },
 };
