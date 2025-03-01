@@ -7,14 +7,14 @@ import type { Metadata, Viewport } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 import { getServerSideConfig } from "./config/server";
-import AlertBanner from './components/AlertBanner';
-import Footer from './components/Footer';
+import AlertBanner from "./components/AlertBanner"; // 新增导入
+import Footer from "./components/Footer"; // 新增导入
 
 export const metadata: Metadata = {
-  title: "EamoraChat",
-  description: "Your personal AI Chat Bot platform(beta).",
+  title: "NextChat",
+  description: "Your personal ChatGPT Chat Bot.",
   appleWebApp: {
-    title: "EamoraChat",
+    title: "NextChat",
     statusBarStyle: "default",
   },
 };
@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const serverConfig = getServerSideConfig();
-
+  
   return (
     <html lang="en">
       <head>
@@ -48,38 +48,18 @@ export default function RootLayout({
           rel="manifest"
           href="/site.webmanifest"
           crossOrigin="use-credentials"
-        ></link>
+        />
         <script src="/serviceWorkerRegister.js" defer></script>
       </head>
       <body>
+        <AlertBanner /> {/* 新增提示框 */}
         {children}
-        {serverConfig?.isVercel && (
-          <>
-            <SpeedInsights />
-          </>
-        )}
-        {serverConfig?.gtmId && (
-          <>
-            <GoogleTagManager gtmId={serverConfig.gtmId} />
-          </>
-        )}
-        {serverConfig?.gaId && (
-          <>
-            <GoogleAnalytics gaId={serverConfig.gaId} />
-          </>
-        )}
-      </body>
-    </html>
-  );
-}
-
-export default function RootLayout({ children }) {
-  return (
-    <html>
-      <body>
-        <AlertBanner />
-        {children}
-        <Footer />
+        <Footer /> {/* 新增底栏 */}
+        
+        {/* 原有分析工具 */}
+        {serverConfig?.isVercel && <SpeedInsights />}
+        {serverConfig?.gtmId && <GoogleTagManager gtmId={serverConfig.gtmId} />}
+        {serverConfig?.gaId && <GoogleAnalytics gaId={serverConfig.gaId} />}
       </body>
     </html>
   );
