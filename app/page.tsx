@@ -7,7 +7,6 @@ const serverConfig = getServerSideConfig();
 
 export default async function App() {
   return (
-    <div className="dark:bg-gray-900"> {/* 新增全局背景色 */}
       {/* 主内容容器 */}
       <div className="relative min-h-screen">
         {/* 内容区域添加底部padding */}
