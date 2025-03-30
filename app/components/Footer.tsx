@@ -4,7 +4,7 @@
 import React from 'react';
 import Link from 'next/link';
 
-const ThemeAwareFooter = () => {
+const Footer = () => {
   return (
     <>
       {/* 内容容器 */}
