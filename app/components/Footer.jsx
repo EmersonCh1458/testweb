@@ -1,42 +1,34 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+// components/Footer.tsx
+import React from 'react';
+import Link from 'next/link';
 
-export default function Footer() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+const ThemeAwareFooter = () => {
+  return (
+    <>
+      {/* 内容容器 */}
+      <main className="min-h-screen pb-16" />
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    setIsDarkMode(mediaQuery.matches);
-    const handler = (e) => setIsDarkMode(e.matches);
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
-  }, []);
+      {/* 支持黑暗模式的底部栏 */}
+      <footer className="fixed bottom-0 left-0 w-full bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-4 transition-colors duration-300">
+        <div className="max-w-6xl mx-auto px-4 flex justify-between items-center">
+          {/* 品牌标识 - 适配黑暗模式文字颜色 */}
+          <span className="text-gray-600 dark:text-gray-300 text-sm font-medium">
+            Eamora/present
+          </span>
 
-  return (<footer style={{
-  position: 'fixed',
-  left: 0,
-  bottom: 0,
-  width: '100%',
-  padding: '12px 20px',
-  borderTop: `1px solid ${isDarkMode ? '#424242' : '#e9ecef'}`,
-  background: isDarkMode ? '#1a1a1a' : '#f8f9fa',
-  color: isDarkMode ? '#ffffff' : '#000000',
-  textAlign: 'center',
-  zIndex: 999,
-  transition: 'all 0.3s'
-}}>
-  <span>eamora/2025</span>
-  <a 
-    href="https://help.eamora.org" 
-    target="_blank" 
-    rel="noopener noreferrer"
-    style={{
-      marginLeft: '15px',
-      color: isDarkMode ? '#ffffff' : '#007bff',
-      textDecoration: 'underline'
-    }}
-  >
-    帮助文档
-  </a>
-</footer>
+          {/* 帮助文档链接 - 黑暗模式适配 */}
+          <Link
+            href="/help"
+            className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 text-sm transition-colors duration-200"
+          >
+            帮助文档
+          </Link>
+        </div>
+      </footer>
+    </>
+  );
+};
+
+export default Footer;
