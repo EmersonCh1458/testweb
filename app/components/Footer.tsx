@@ -19,7 +19,7 @@ const Footer = () => {
             帮助文档
           </Link>
         </div>
-      </footer>
+      </Footer>
     </>
   );
 };
