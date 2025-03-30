@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/react";
 import { Home } from "./components/home";
 import { getServerSideConfig } from "./config/server";
-import ThemeAwareFooter from "./components/ThemeAwareFooter";
+import ThemeAwareFooter from "./components/Footer";
 
 const serverConfig = getServerSideConfig();
 
@@ -12,7 +12,7 @@ export default async function App() {
         <main className="pb-16">
           <Home />
         </main>
-        <ThemeAwareFooter />
+        <Footer />
       </div>
 
       {serverConfig?.isVercel && <Analytics />}
