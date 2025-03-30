@@ -1,6 +1,6 @@
 {
   "name": "nextchat",
-  "private": false,
+  "private": "ture",
   "license": "mit",
   "scripts": {
     "mask": "npx tsx app/masks/build.ts",
@@ -58,8 +58,8 @@
     "zod": "^3.24.1",
     "zustand": "^4.3.8"
     "bufferutil": "^4.0.7",
-    "utf-8-validate": "^5.0.10"
-  },
+    "utf-8-validate": "^5.0.10",
+    },
   "devDependencies": {
     "@tauri-apps/api": "^2.1.1",
     "@tauri-apps/cli": "1.5.11",
